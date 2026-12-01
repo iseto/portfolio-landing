@@ -44,6 +44,8 @@ async function request(url, { github = false } = {}) {
 }
 
 export async function syncProject(project) {
+  // Private listings are explicitly approved public copy, maintained by hand.
+  if (project.sourcePrivate === true) return project;
   const repoUrl = new URL(project.repo);
   if (repoUrl.origin !== 'https://github.com' || !/^\/iseto\/[\w.-]+$/.test(repoUrl.pathname)) throw new Error('Unexpected source repository');
   const api = `https://api.github.com/repos${repoUrl.pathname}`;

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 const routes = ["", "/de", "/id"].flatMap((prefix) => [
   `${prefix}/`.replace(/\/$/, "") || "/",
   `${prefix}/accessibility`,
-  ...["template-editor", "cineflix", "weather"].map(
+  ...["template-editor", "cineflix", "weather", "hugerte-plugins"].map(
     (slug) => `${prefix}/projects/${slug}`
   ),
 ]);
@@ -177,3 +177,27 @@ test("manifest and offline fallback are usable", async ({ page, context }) => {
   ).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+
+for (const [prefix, privateLabel, pendingLabel] of [
+  ["", "Source code (private repository)", "Demo not yet published"],
+  ["/de", "Quellcode (privates Repository)", "Demo noch nicht veröffentlicht"],
+  ["/id", "Kode sumber (repositori privat)", "Demo belum diterbitkan"],
+]) {
+  test(`${prefix || "en"}: HugeRTE preview has an honest status and no unavailable public links`, async ({ page }) => {
+    await page.goto(prefix || "/");
+    const card = page.locator("article.project-card").filter({ has: page.getByRole("heading", { name: "HugeRTE Plugins", exact: true }) });
+    await expect(card).toBeVisible();
+    await expect(card.getByText(privateLabel, { exact: true })).toBeVisible();
+    await expect(card.getByText(pendingLabel, { exact: true })).toBeVisible();
+    await expect(card.locator('a[href*="github.com/iseto/hugerte-plugins"]')).toHaveCount(0);
+    await expect(card.locator('a[href^="http"]')).toHaveCount(0);
+    await card.locator('a[href$="/projects/hugerte-plugins"]').click();
+    await expect(page.getByRole("heading", { name: "HugeRTE Plugins", exact: true })).toBeVisible();
+    await expect(page.getByText(privateLabel, { exact: true })).toBeVisible();
+    await expect(page.getByText(pendingLabel, { exact: true })).toBeVisible();
+    const image = page.locator('img[src*="hugerte-plugins"]');
+    await expect(image).toBeVisible();
+    expect(await image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  });
+}

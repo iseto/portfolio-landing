@@ -32,7 +32,7 @@ A daily 06:23 UTC workflow audits production and development dependencies from t
 
 - Update `portfolio.json` in the relevant project repository for titles, technology tags, and English/German/Indonesian descriptions. Set the repository website to the deployed demo URL. The hourly sync updates `data/projects.json`; case-study context and plans remain in `data/portfolio.ts`.
 - Keep all three languages synchronized. Language links preserve the current case study.
-- Real screenshots in `public/screenshots/` show local development versions captured on 14 October 2026. The deployed app demos may differ. Recapture them after UI updates; do not imply the screenshots establish accessibility.
+- Real screenshots in `public/screenshots/` show local development versions captured on 14 October 2026; the HugeRTE Plugins preview was captured on 1 December 2026. The deployed app demos may differ. Recapture them after UI updates; do not imply the screenshots establish accessibility.
 - Change `reviewed` only after reviewing Now. Add dated note records separately when future notes are published; do not rewrite the historical first note date.
 - Keep planned features and unverified outcomes clearly labeled. Publish measured evidence after the work happens.
 - Check [the milestone plan](docs/MILESTONES.md) and use [the accessibility report template](docs/ACCESSIBILITY-REPORT.md) for the separate Template Editor project.
@@ -56,7 +56,7 @@ production dependencies and runs in CI; `npm run security:audit:all` includes to
 
 ## Automatic project updates
 
-The hourly **Sync portfolio projects** workflow reads all three public project repositories. It validates each `portfolio.json`, verifies the repository and demo URLs, and records the latest default-branch source commit date. If anything fails, it leaves the landing data unchanged. When data changes, lint, type checks, a production build, browser regression tests and rendered link checks must pass before it opens and automatically merges a PR containing only `data/projects.json`. The required regression check also runs on that PR branch; branch protection stays in place. The existing Vercel Git integration handles deployment. No additional cross-repository token is needed. See [the synchronization guide](docs/PROJECT-SYNC.md).
+The hourly **Sync portfolio projects** workflow reads the three public project repositories and preserves explicitly private entries. It validates each `portfolio.json`, verifies the repository and demo URLs, and records the latest default-branch source commit date. If anything fails, it leaves the landing data unchanged. When data changes, lint, type checks, a production build, browser regression tests and rendered link checks must pass before it opens and automatically merges a PR containing only `data/projects.json`. The required regression check also runs on that PR branch; branch protection stays in place. The existing Vercel Git integration handles deployment. No additional cross-repository token is needed. See [the synchronization guide](docs/PROJECT-SYNC.md).
 
 ## Appearance
 

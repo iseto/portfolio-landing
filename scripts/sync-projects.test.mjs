@@ -23,7 +23,7 @@ test('rejects unsafe demo URLs', () => {
 });
 test('syncs verified metadata and source date, rejects blocked demos and API redirects', async () => {
   const originalFetch = globalThis.fetch;
-  const project = { repo: 'https://github.com/iseto/example', url: 'https://example.vercel.app', sourcePrivate: true };
+  const project = { repo: 'https://github.com/iseto/example', url: 'https://example.vercel.app', sourcePrivate: false };
   let blocked = false;
   let redirect = false;
   globalThis.fetch = async url => {
@@ -51,7 +51,18 @@ test('checked-in projects contain complete localized listing data', async () => 
   const projects = JSON.parse(await readFile(new URL('../data/projects.json', import.meta.url)));
   for (const project of projects) {
     validateManifest({ version: 1, ...project });
-    publicHttps(project.url);
+    if (project.url) publicHttps(project.url);
+    else assert.equal(project.sourcePrivate, true, "Only a private preview may omit its demo URL");
     assert.match(project.sourceUpdated, /^\d{4}-\d{2}-\d{2}$/);
   }
+});
+
+
+test('preserves an explicitly private listing without fetching private metadata', async () => {
+  const originalFetch = globalThis.fetch;
+  const project = { repo: 'https://github.com/iseto/hugerte-plugins', url: null, sourcePrivate: true,
+    title: 'HugeRTE Plugins', sourceUpdated: '2026-12-01' };
+  globalThis.fetch = async () => { throw new Error('Private listing must stay manually curated'); };
+  try { assert.deepEqual(await syncProject(project), project); }
+  finally { globalThis.fetch = originalFetch; }
 });

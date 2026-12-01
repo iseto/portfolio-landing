@@ -1,6 +1,6 @@
 # Project synchronization
 
-The landing page is connected to these public repositories:
+The landing page automatically synchronizes these public repositories:
 
 - `iseto/dynamischer-template-editor`
 - `iseto/wc-cineflix`
@@ -12,7 +12,7 @@ Each provides a root `portfolio.json` with `version: 1`, a `title`, a `stack` ar
 
 `.github/workflows/sync-projects.yml` runs at minute 17 of every hour (UTC), or through **Run workflow** in GitHub Actions. Scheduled runs may be delayed by GitHub. It fetches manifests from each repository's default branch, takes the repository website as the demo URL (falling back to the existing URL when empty), checks public source availability and live demo HTTP responses, and records the latest default-branch commit date. This date describes source activity, not deployment or a manual review. A code-only update changes the date; user-facing descriptions change when the manifest changes.
 
-All manifests must validate and all project links must pass before any data is written. API failures, missing translations, private/archived repositories, blocked demo checks and broken links stop publication. Reports and workflow failures remain available in GitHub Actions. Existing published data stays in place. A future private repository requires an intentional listing/access change; private metadata is never automatically published.
+All manifests must validate and all project links must pass before any data is written. API failures, missing translations, private/archived repositories, blocked demo checks and broken links stop publication. Reports and workflow failures remain available in GitHub Actions. Existing published data stays in place. The approved HugeRTE Plugins preview is a manually curated listing with `sourcePrivate: true` and no deployed demo URL. Private entries are preserved without remote requests, so they cannot block the public-project sync or publish private metadata. When the source and demo become public, review the listing, add its public demo URL and `portfolio.json`, and set `sourcePrivate: false` to enable verification and synchronization.
 
 When content changes, the workflow runs maintenance tests, lint, TypeScript, a production build, desktop/mobile browser regression checks and a link audit of the local production build. It then commits only `data/projects.json` to a unique `codex/portfolio-sync-*` branch, creates a pull request, waits for the Vercel preview deployment to trigger the required regression workflow, and merges only after that check passes. Existing required checks and branch rules remain enforced; no admin bypass is used. No changes means no commit or deployment. A concurrent main update may block the merge; the next hourly run starts from the new main. Failed PRs stay visible for investigation.
 
