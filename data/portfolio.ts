@@ -326,14 +326,14 @@ const details = [
     en: {
       description: "Independent MIT-licensed plugins for HugeRTE.",
       context: "I use HugeRTE professionally and am developing reusable tools for common CMS and business-document editing tasks. The repository is private during this initial preview.",
-      planned: "Validate Case Changer in additional browsers, improve the published documentation and demo, and evaluate further plugins based on practical workflows and existing open source solutions.",
-      decisions: "Transform text nodes without replacing editor HTML, preserve selection and undo behavior, and generate searchable reference pages from each plugin’s README. Keep legacy TinyMCE 6 compatibility testing separate from the HugeRTE website demo.",
+      planned: "Validate the three previews in additional browsers and real CMS documents. Improve conversion fidelity within the documented Markdown subset before expanding into source editing and document navigation.",
+      decisions: "Preserve selection and undo for text transformations. Use markdown-it and Turndown for explicit Markdown conversion, keeping upstream license notices and original editor integration separate. Export clones the document; arbitrary HTML is not losslessly representable. Offer HugeRTE and the MIT TinyMCE 6 compatibility baseline in individual demos and a catalog-driven combined playground.",
     },
     de: {
       description: "Unabhängige Plugins unter MIT-Lizenz für HugeRTE.",
       context: "Ich nutze HugeRTE beruflich und entwickle wiederverwendbare Werkzeuge für typische Bearbeitungsaufgaben in CMS und Geschäftsdokumenten. Das Repository bleibt während dieser ersten Vorschau privat.",
-      planned: "Case Changer in weiteren Browsern prüfen, die veröffentlichte Dokumentation und Demo verbessern und weitere Plugins anhand praktischer Abläufe und bestehender Open-Source-Lösungen bewerten.",
-      decisions: "Textknoten ändern, ohne das Editor-HTML zu ersetzen, Auswahl und Rückgängig-Verhalten erhalten und durchsuchbare Referenzseiten aus den Plugin-READMEs erzeugen. Kompatibilitätstests für TinyMCE 6 von der HugeRTE-Websitedemo trennen.",
+      planned: "Die drei Vorschauen in weiteren Browsern und echten CMS-Dokumenten prüfen. Die Konvertierung im dokumentierten Markdown-Umfang verbessern, bevor Quelltextbearbeitung und Dokumentnavigation folgen.",
+      decisions: "Auswahl und Rückgängig-Verhalten bei Textänderungen erhalten. markdown-it und Turndown für explizite Markdown-Konvertierung nutzen und deren Lizenzhinweise beibehalten. Der Export arbeitet auf einer Dokumentkopie; beliebiges HTML ist nicht verlustfrei darstellbar. HugeRTE und die MIT-Kompatibilitätsbasis TinyMCE 6 in Einzeldemos und einem kataloggesteuerten gemeinsamen Playground anbieten.",
     },
   },
 ];
@@ -369,8 +369,8 @@ const indonesianDetails = [
   {
     description: "Plugin independen berlisensi MIT untuk HugeRTE.",
     context: "Saya menggunakan HugeRTE secara profesional dan mengembangkan alat yang dapat dipakai ulang untuk penyuntingan CMS serta dokumen bisnis. Repositori masih privat selama pratinjau awal ini.",
-    planned: "Validasi Case Changer di browser tambahan, tingkatkan dokumentasi dan demo yang telah diterbitkan, lalu evaluasi plugin berikutnya berdasarkan alur kerja nyata dan solusi open source yang tersedia.",
-    decisions: "Ubah node teks tanpa mengganti HTML editor, pertahankan seleksi dan undo, serta hasilkan referensi yang dapat dicari dari README setiap plugin. Pisahkan pengujian kompatibilitas TinyMCE 6 dari demo situs HugeRTE.",
+    planned: "Validasi ketiga pratinjau di browser tambahan dan dokumen CMS nyata. Tingkatkan konversi dalam cakupan Markdown yang didokumentasikan sebelum menambah penyuntingan sumber dan navigasi dokumen.",
+    decisions: "Pertahankan seleksi dan undo untuk perubahan teks. Gunakan markdown-it dan Turndown untuk konversi Markdown eksplisit dengan tetap menyertakan lisensi upstream. Ekspor memakai salinan dokumen; HTML arbitrer tidak dapat diwakili tanpa kehilangan informasi. Sediakan HugeRTE dan basis kompatibilitas MIT TinyMCE 6 dalam demo individual serta playground gabungan berbasis katalog.",
   },
 ];
 export const portfolioProjects = projects.map((project, index) => ({
