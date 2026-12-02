@@ -326,13 +326,13 @@ const details = [
     en: {
       description: "Independent MIT-licensed plugins for HugeRTE.",
       context: "I use HugeRTE professionally and am developing reusable tools for common CMS and business-document editing tasks. The repository is private during this initial preview.",
-      planned: "Validate Case Changer in additional browsers, publish the documentation and demo, and evaluate further plugins based on practical workflows and existing open source solutions.",
+      planned: "Validate Case Changer in additional browsers, improve the published documentation and demo, and evaluate further plugins based on practical workflows and existing open source solutions.",
       decisions: "Transform text nodes without replacing editor HTML, preserve selection and undo behavior, and generate searchable reference pages from each plugin’s README. Keep legacy TinyMCE 6 compatibility testing separate from the HugeRTE website demo.",
     },
     de: {
       description: "Unabhängige Plugins unter MIT-Lizenz für HugeRTE.",
       context: "Ich nutze HugeRTE beruflich und entwickle wiederverwendbare Werkzeuge für typische Bearbeitungsaufgaben in CMS und Geschäftsdokumenten. Das Repository bleibt während dieser ersten Vorschau privat.",
-      planned: "Case Changer in weiteren Browsern prüfen, Dokumentation und Demo veröffentlichen und weitere Plugins anhand praktischer Abläufe und bestehender Open-Source-Lösungen bewerten.",
+      planned: "Case Changer in weiteren Browsern prüfen, die veröffentlichte Dokumentation und Demo verbessern und weitere Plugins anhand praktischer Abläufe und bestehender Open-Source-Lösungen bewerten.",
       decisions: "Textknoten ändern, ohne das Editor-HTML zu ersetzen, Auswahl und Rückgängig-Verhalten erhalten und durchsuchbare Referenzseiten aus den Plugin-READMEs erzeugen. Kompatibilitätstests für TinyMCE 6 von der HugeRTE-Websitedemo trennen.",
     },
   },
@@ -369,7 +369,7 @@ const indonesianDetails = [
   {
     description: "Plugin independen berlisensi MIT untuk HugeRTE.",
     context: "Saya menggunakan HugeRTE secara profesional dan mengembangkan alat yang dapat dipakai ulang untuk penyuntingan CMS serta dokumen bisnis. Repositori masih privat selama pratinjau awal ini.",
-    planned: "Validasi Case Changer di browser tambahan, terbitkan dokumentasi dan demo, lalu evaluasi plugin berikutnya berdasarkan alur kerja nyata dan solusi open source yang tersedia.",
+    planned: "Validasi Case Changer di browser tambahan, tingkatkan dokumentasi dan demo yang telah diterbitkan, lalu evaluasi plugin berikutnya berdasarkan alur kerja nyata dan solusi open source yang tersedia.",
     decisions: "Ubah node teks tanpa mengganti HTML editor, pertahankan seleksi dan undo, serta hasilkan referensi yang dapat dicari dari README setiap plugin. Pisahkan pengujian kompatibilitas TinyMCE 6 dari demo situs HugeRTE.",
   },
 ];

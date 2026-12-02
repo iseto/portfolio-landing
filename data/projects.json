@@ -58,8 +58,8 @@
   },
   {
     "title": "HugeRTE Plugins",
-    "description": "Independent MIT-licensed HugeRTE plugins for CMS and business documents. The first preview, Case Changer, converts selected text while preserving formatting, selection, and undo. Includes searchable Starlight documentation and local demos.",
-    "url": null,
+    "description": "Independent MIT-licensed HugeRTE plugins for CMS and business documents. The first preview, Case Changer, converts selected text while preserving formatting, selection, and undo. Includes searchable Starlight documentation and live interactive demos.",
+    "url": "https://hugerte-plugins.vercel.app",
     "repo": "https://github.com/iseto/hugerte-plugins",
     "stack": [
       "TypeScript",
@@ -68,12 +68,12 @@
       "Starlight"
     ],
     "descriptions": {
-      "en": "Independent MIT-licensed HugeRTE plugins for CMS and business documents. The first preview, Case Changer, converts selected text while preserving formatting, selection, and undo. Includes searchable Starlight documentation and local demos.",
-      "de": "Unabhängige HugeRTE-Plugins unter MIT-Lizenz für CMS und Geschäftsdokumente. Die erste Vorschau, Case Changer, ändert die Groß- und Kleinschreibung ausgewählter Texte und erhält Formatierung, Auswahl und Rückgängig-Funktion. Mit durchsuchbarer Starlight-Dokumentation und lokalen Demos.",
-      "id": "Plugin HugeRTE independen berlisensi MIT untuk CMS dan dokumen bisnis. Pratinjau pertama, Case Changer, mengubah kapitalisasi teks terpilih sambil mempertahankan format, seleksi, dan undo. Dilengkapi dokumentasi Starlight yang dapat dicari dan demo lokal."
+      "en": "Independent MIT-licensed HugeRTE plugins for CMS and business documents. The first preview, Case Changer, converts selected text while preserving formatting, selection, and undo. Includes searchable Starlight documentation and live interactive demos.",
+      "de": "Unabhängige HugeRTE-Plugins unter MIT-Lizenz für CMS und Geschäftsdokumente. Die erste Vorschau, Case Changer, ändert die Groß- und Kleinschreibung ausgewählter Texte und erhält Formatierung, Auswahl und Rückgängig-Funktion. Mit durchsuchbarer Starlight-Dokumentation und interaktiven Live-Demos.",
+      "id": "Plugin HugeRTE independen berlisensi MIT untuk CMS dan dokumen bisnis. Pratinjau pertama, Case Changer, mengubah kapitalisasi teks terpilih sambil mempertahankan format, seleksi, dan undo. Dilengkapi dokumentasi Starlight yang dapat dicari dan demo interaktif daring."
     },
     "sourcePrivate": true,
-    "sourceUpdated": "2026-12-01",
+    "sourceUpdated": "2026-12-02",
     "screenshotDate": "2026-12-01"
   }
 ]

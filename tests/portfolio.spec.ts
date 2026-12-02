@@ -179,7 +179,7 @@ test("manifest and offline fallback are usable", async ({ page, context }) => {
 });
 
 
-for (const [prefix, privateLabel, pendingLabel] of [
+for (const [prefix, privateLabel] of [
   ["", "Source code (private repository)", "Demo not yet published"],
   ["/de", "Quellcode (privates Repository)", "Demo noch nicht veröffentlicht"],
   ["/id", "Kode sumber (repositori privat)", "Demo belum diterbitkan"],
@@ -189,13 +189,13 @@ for (const [prefix, privateLabel, pendingLabel] of [
     const card = page.locator("article.project-card").filter({ has: page.getByRole("heading", { name: "HugeRTE Plugins", exact: true }) });
     await expect(card).toBeVisible();
     await expect(card.getByText(privateLabel, { exact: true })).toBeVisible();
-    await expect(card.getByText(pendingLabel, { exact: true })).toBeVisible();
+    await expect(card.locator('a[href="https://hugerte-plugins.vercel.app"]')).toBeVisible();
     await expect(card.locator('a[href*="github.com/iseto/hugerte-plugins"]')).toHaveCount(0);
-    await expect(card.locator('a[href^="http"]')).toHaveCount(0);
+    await expect(card.locator('a[href^="http"]')).toHaveCount(1);
     await card.locator('a[href$="/projects/hugerte-plugins"]').click();
     await expect(page.getByRole("heading", { name: "HugeRTE Plugins", exact: true })).toBeVisible();
     await expect(page.getByText(privateLabel, { exact: true })).toBeVisible();
-    await expect(page.getByText(pendingLabel, { exact: true })).toBeVisible();
+    await expect(page.locator('a[href="https://hugerte-plugins.vercel.app"]')).toBeVisible();
     const image = page.locator('img[src*="hugerte-plugins"]');
     await expect(image).toBeVisible();
     expect(await image.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
