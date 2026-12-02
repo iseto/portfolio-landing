@@ -55,5 +55,25 @@
       "id": "Dasbor cuaca dengan prakiraan waktu setempat, pencarian kota, tempat tersimpan, satuan suhu, tautan berbagi, prakiraan luring bertanda waktu, tema terang/gelap, dan kontras lebih tinggi."
     },
     "sourceUpdated": "2026-11-24"
+  },
+  {
+    "title": "HugeRTE Plugins",
+    "description": "Independent MIT-licensed HugeRTE plugins for CMS and business documents. The first preview, Case Changer, converts selected text while preserving formatting, selection, and undo. Includes searchable Starlight documentation and local demos.",
+    "url": null,
+    "repo": "https://github.com/iseto/hugerte-plugins",
+    "stack": [
+      "TypeScript",
+      "HugeRTE",
+      "Astro",
+      "Starlight"
+    ],
+    "descriptions": {
+      "en": "Independent MIT-licensed HugeRTE plugins for CMS and business documents. The first preview, Case Changer, converts selected text while preserving formatting, selection, and undo. Includes searchable Starlight documentation and local demos.",
+      "de": "Unabhängige HugeRTE-Plugins unter MIT-Lizenz für CMS und Geschäftsdokumente. Die erste Vorschau, Case Changer, ändert die Groß- und Kleinschreibung ausgewählter Texte und erhält Formatierung, Auswahl und Rückgängig-Funktion. Mit durchsuchbarer Starlight-Dokumentation und lokalen Demos.",
+      "id": "Plugin HugeRTE independen berlisensi MIT untuk CMS dan dokumen bisnis. Pratinjau pertama, Case Changer, mengubah kapitalisasi teks terpilih sambil mempertahankan format, seleksi, dan undo. Dilengkapi dokumentasi Starlight yang dapat dicari dan demo lokal."
+    },
+    "sourcePrivate": true,
+    "sourceUpdated": "2026-12-01",
+    "screenshotDate": "2026-12-01"
   }
 ]

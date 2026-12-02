@@ -4,7 +4,7 @@ const base =
 const routes = ["", "/de", "/id"].flatMap((prefix) => [
   prefix || "/",
   `${prefix}/accessibility`,
-  ...["template-editor", "cineflix", "weather"].map(
+  ...["template-editor", "cineflix", "weather", "hugerte-plugins"].map(
     (slug) => `${prefix}/projects/${slug}`
   ),
 ]);

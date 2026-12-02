@@ -30,7 +30,7 @@ export const copy = {
     nav: ["Work", "Now", "Notes", "Contact"],
     workTitle: "Selected work",
     workIntro:
-      "Three projects, with room to show the decisions behind the code. Each case study separates the existing implementation from the next improvements.",
+      "Selected projects, with room to show the decisions behind the code. Each case study separates the existing implementation from the next improvements.",
     directions: ["Frontend engineering", "Accessibility", "Applied AI"],
     directionText: [
       "Interfaces, component boundaries, and reliable states. Explore the React and web component projects below.",
@@ -41,6 +41,8 @@ export const copy = {
     demo: "Deployed demo",
     source: "Source code",
     status: "Existing demo · expansion planned",
+    previewStatus: "Private preview · demo not yet published",
+    demoPending: "Demo not yet published",
     now: "Now",
     nowIntro: "A small, dated view of where my work is heading.",
     focus: "Current direction",
@@ -104,7 +106,7 @@ export const copy = {
     nav: ["Projekte", "Aktuell", "Notizen", "Kontakt"],
     workTitle: "Ausgewählte Projekte",
     workIntro:
-      "Drei Projekte – und die Entscheidungen hinter dem Code. Jede Projektbeschreibung unterscheidet zwischen der bestehenden Umsetzung und den geplanten Verbesserungen.",
+      "Ausgewählte Projekte – und die Entscheidungen hinter dem Code. Jede Projektbeschreibung unterscheidet zwischen der bestehenden Umsetzung und den geplanten Verbesserungen.",
     directions: ["Frontend-Entwicklung", "Barrierefreiheit", "Angewandte KI"],
     directionText: [
       "Oberflächen, Komponentengrenzen und verlässliche Zustände. Die React- und Web-Component-Projekte zeigen den bisherigen Stand.",
@@ -115,6 +117,8 @@ export const copy = {
     demo: "Bereitgestellte Demo",
     source: "Quellcode",
     status: "Demo vorhanden · Erweiterung geplant",
+    previewStatus: "Private Vorschau · Demo noch nicht veröffentlicht",
+    demoPending: "Demo noch nicht veröffentlicht",
     now: "Aktuell",
     nowIntro: "Ein datierter Einblick in meine nächsten Schritte.",
     focus: "Aktuelle Richtung",
@@ -178,7 +182,7 @@ export const copy = {
     nav: ["Proyek", "Saat ini", "Catatan", "Kontak"],
     workTitle: "Proyek pilihan",
     workIntro:
-      "Tiga proyek beserta keputusan di balik kodenya. Setiap studi kasus membedakan implementasi yang sudah ada dari perbaikan berikutnya.",
+      "Proyek pilihan beserta keputusan di balik kodenya. Setiap studi kasus membedakan implementasi yang sudah ada dari perbaikan berikutnya.",
     directions: ["Pengembangan frontend", "Aksesibilitas", "AI terapan"],
     directionText: [
       "Antarmuka, batas komponen, dan status aplikasi yang andal. Jelajahi proyek React dan Web Components di bawah ini.",
@@ -189,6 +193,8 @@ export const copy = {
     demo: "Demo daring",
     source: "Kode sumber",
     status: "Demo tersedia · pengembangan direncanakan",
+    previewStatus: "Pratinjau privat · demo belum diterbitkan",
+    demoPending: "Demo belum diterbitkan",
     now: "Saat ini",
     nowIntro: "Ringkasan bertanggal tentang arah pekerjaan saya.",
     focus: "Fokus saat ini",
@@ -314,6 +320,22 @@ const details = [
         "Datenaktualität, Fehlerbehandlung bei API-Aufrufen, responsives Layout sowie die Darstellung von Einheiten und Wetterinformationen.",
     },
   },
+  {
+    slug: "hugerte-plugins",
+    stack: ["TypeScript", "HugeRTE", "Astro", "Starlight"],
+    en: {
+      description: "Independent MIT-licensed plugins for HugeRTE.",
+      context: "I use HugeRTE professionally and am developing reusable tools for common CMS and business-document editing tasks. The repository is private during this initial preview.",
+      planned: "Validate Case Changer in additional browsers, publish the documentation and demo, and evaluate further plugins based on practical workflows and existing open source solutions.",
+      decisions: "Transform text nodes without replacing editor HTML, preserve selection and undo behavior, and generate searchable reference pages from each plugin’s README. Keep legacy TinyMCE 6 compatibility testing separate from the HugeRTE website demo.",
+    },
+    de: {
+      description: "Unabhängige Plugins unter MIT-Lizenz für HugeRTE.",
+      context: "Ich nutze HugeRTE beruflich und entwickle wiederverwendbare Werkzeuge für typische Bearbeitungsaufgaben in CMS und Geschäftsdokumenten. Das Repository bleibt während dieser ersten Vorschau privat.",
+      planned: "Case Changer in weiteren Browsern prüfen, Dokumentation und Demo veröffentlichen und weitere Plugins anhand praktischer Abläufe und bestehender Open-Source-Lösungen bewerten.",
+      decisions: "Textknoten ändern, ohne das Editor-HTML zu ersetzen, Auswahl und Rückgängig-Verhalten erhalten und durchsuchbare Referenzseiten aus den Plugin-READMEs erzeugen. Kompatibilitätstests für TinyMCE 6 von der HugeRTE-Websitedemo trennen.",
+    },
+  },
 ];
 const indonesianDetails = [
   {
@@ -343,6 +365,12 @@ const indonesianDetails = [
       "Dokumentasikan perilaku responsif dan umpan balik untuk data yang tidak tersedia atau sudah lama. Ukur sebelum mengklaim peningkatan kinerja.",
     decisions:
       "Kesegaran data, pemulihan dari kesalahan API, tata letak responsif, dan penyajian satuan serta informasi cuaca.",
+  },
+  {
+    description: "Plugin independen berlisensi MIT untuk HugeRTE.",
+    context: "Saya menggunakan HugeRTE secara profesional dan mengembangkan alat yang dapat dipakai ulang untuk penyuntingan CMS serta dokumen bisnis. Repositori masih privat selama pratinjau awal ini.",
+    planned: "Validasi Case Changer di browser tambahan, terbitkan dokumentasi dan demo, lalu evaluasi plugin berikutnya berdasarkan alur kerja nyata dan solusi open source yang tersedia.",
+    decisions: "Ubah node teks tanpa mengganti HTML editor, pertahankan seleksi dan undo, serta hasilkan referensi yang dapat dicari dari README setiap plugin. Pisahkan pengujian kompatibilitas TinyMCE 6 dari demo situs HugeRTE.",
   },
 ];
 export const portfolioProjects = projects.map((project, index) => ({

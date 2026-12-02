@@ -25,7 +25,7 @@ export default function ProjectCard({
         sizes="(max-width: 960px) 100vw, 360px"
       />
       <div className="project-body">
-        <p className="eyebrow">{t.status}</p>
+        <p className="eyebrow">{project.url ? t.status : t.previewStatus}</p>
         <h3>{project.title}</h3>
         <p>
           {locale === "de" ? "Quellcode aktualisiert" : locale === "id" ? "Kode diperbarui" : "Source updated"}{" "}
@@ -54,10 +54,12 @@ export default function ProjectCard({
           <span className="sr-only">: {project.title}</span>
         </a>
         <div className="project-links">
-          <a href={project.url}>
-            {t.demo}
-            <span className="sr-only">: {project.title}</span>
-          </a>
+          {project.url ? (
+            <a href={project.url}>
+              {t.demo}
+              <span className="sr-only">: {project.title}</span>
+            </a>
+          ) : <span>{t.demoPending}</span>}
           {project.sourcePrivate ? (
             <span>
               {locale === "de"

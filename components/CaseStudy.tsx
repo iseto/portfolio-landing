@@ -22,7 +22,7 @@ export default function CaseStudy({
     <article className="shell case-study">
       <a href={`${pathFor(locale)}#projects`}>{t.back}</a>
       <header className="case-header">
-        <p className="eyebrow">{t.status}</p>
+        <p className="eyebrow">{project.url ? t.status : t.previewStatus}</p>
         <h1>{project.title}</h1>
         <p>
           {locale === "de" ? "Quellcode aktualisiert" : locale === "id" ? "Kode diperbarui" : "Source updated"}{" "}
@@ -30,9 +30,11 @@ export default function CaseStudy({
         </p>
         <p className="hero-copy">{detail.description}</p>
         <div className="actions">
-          <a className="button primary" href={project.url}>
-            {t.demo}
-          </a>
+          {project.url ? (
+            <a className="button primary" href={project.url}>
+              {t.demo}
+            </a>
+          ) : <span>{t.demoPending}</span>}
           {project.sourcePrivate ? (
             <span>
               {locale === "de"
@@ -58,10 +60,10 @@ export default function CaseStudy({
         />
         <figcaption>
           {locale === "de"
-            ? "Lokaler Entwicklungsstand vom 14. Oktober 2026. Die bereitgestellte Demo kann abweichen."
+            ? `Lokaler Entwicklungsstand vom ${dateLabel(locale, project.screenshotDate || "2026-10-14")}.${project.url ? " Die bereitgestellte Demo kann abweichen." : ""}`
             : locale === "id"
-              ? "Versi pengembangan lokal, 14 Oktober 2026. Demo daring dapat berbeda."
-              : "Local development version, 14 October 2026. The deployed demo may differ."}
+              ? `Versi pengembangan lokal, ${dateLabel(locale, project.screenshotDate || "2026-10-14")}.${project.url ? " Demo daring dapat berbeda." : ""}`
+              : `Local development version, ${dateLabel(locale, project.screenshotDate || "2026-10-14")}.${project.url ? " The deployed demo may differ." : ""}`}
         </figcaption>
       </figure>
 
